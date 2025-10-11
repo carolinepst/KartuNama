@@ -1,3 +1,11 @@
 # Default ignored files
 /shelf/
 /workspace.xml
+
+# Abaikan file konfigurasi IDE (Android Studio/IntelliJ)
+.idea/
+
+# Abaikan file build dan properties lokal lainnya
+/local.properties
+/.gradle/
+/build/
