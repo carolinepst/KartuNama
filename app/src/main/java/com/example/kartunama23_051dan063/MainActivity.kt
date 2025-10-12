@@ -40,7 +40,7 @@ class MainActivity : ComponentActivity() {
                     //warna latar belakang atau Background Color
                     color = BgColor
                 ) {
-                    // Composable yang berisi seluruh konten kartu nama
+                    // Composable Card yang berisi seluruh konten kartu nama
                     Card()
                 }
             }
