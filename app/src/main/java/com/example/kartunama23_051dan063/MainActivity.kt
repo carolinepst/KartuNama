@@ -25,17 +25,21 @@ import androidx.compose.ui.unit.sp
 import com.example.kartunama23_051dan063.R
 import com.example.kartunama23_051dan063.ui.theme.KartuNama23_051dan063Theme
 
+// Variabel BgColor/Background Color agar dapat langsung diakses di luar MainActivity
 val BgColor = Color(0xFFD0E0D7)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
+            // Composable otomatis untuk memastikan tampilan yang konsisten
             KartuNama23_051dan063Theme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
+                    //warna latar belakang atau Background Color
                     color = BgColor
                 ) {
+                    // Composable yang berisi seluruh konten kartu nama
                     Card()
                 }
             }
@@ -45,13 +49,15 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Card() {
+    // Column/kolom keseluruhan untuk menampung seluruh konten profil dan kontak
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(24.dp),
-        verticalArrangement = Arrangement.SpaceBetween,
-        horizontalAlignment = Alignment.CenterHorizontally
+        // di bawah ini untuk memisahkan antara konten profl & kontak
+        verticalArrangement = Arrangement.SpaceBetween
     ) {
+        // Spacer agar konten ke tengah/bawah
         Spacer(modifier = Modifier.height(1.dp))
 
         ProfileSection(
@@ -67,23 +73,31 @@ fun Card() {
     }
 }
 
+// FUNGSI AREA PROFIL
 @Composable
 fun ProfileSection(fullName: String, title: String) {
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // Pegnaturan Logo Android
         Image(
+            // menggunakan logo yg telah di input lewat Resource Manager
             painter = painterResource(id = R.drawable.logo_android),
+
+            // Penggunaan COntent Description
             contentDescription = "Logo Android",
             modifier = Modifier
                 .size(98.dp)
+
+                // Warna box untuk backgroudn logo Android
                 .background(Color(0xFF073042))
                 .padding(16.dp)
         )
-
+        // Spacer untuk jarak
         Spacer(modifier = Modifier.height(18.dp))
 
+        // Pengaturan Nama Lengkap
         Text(
             text = fullName,
             fontSize = 28.sp,
@@ -91,6 +105,7 @@ fun ProfileSection(fullName: String, title: String) {
             color = Color.Black
         )
 
+        // Pengaturan Jabatan/Title dari pekerja
         Text(
             text = title,
             fontSize = 18.sp,
@@ -100,6 +115,7 @@ fun ProfileSection(fullName: String, title: String) {
     }
 }
 
+// FUNGSI KONTAK
 @Composable
 fun ContactSection(telp: String, socialHandle: String, email: String) {
     Column(
@@ -116,13 +132,16 @@ fun ContactSection(telp: String, socialHandle: String, email: String) {
     }
 }
 
+// FUNGSI UNTUK BARIS KONTAK
 @Composable
 fun ContactRow(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String) {
     Row(
-        verticalAlignment = Alignment.CenterVertically,
+
+        // parameter horizontalArrangement
         horizontalArrangement = Arrangement.Center,
         modifier = Modifier.padding(vertical = 4.dp)
     ) {
+        // Kebutuhan Penggunaan COntent Description
         val descrip = when (icon) {
             Icons.Default.Call -> "Telephone Number"
             Icons.Default.Share -> "Social Handle"
@@ -130,15 +149,19 @@ fun ContactRow(icon: androidx.compose.ui.graphics.vector.ImageVector, text: Stri
             else -> null
         }
 
+        // Pengaturan Ikon
         Icon(
             imageVector = icon,
+            // Penggunaan COntent Description
             contentDescription = descrip,
             tint = Color(0xFF1E8148),
             modifier = Modifier.size(20.dp)
         )
 
+        // Spacer untuk jarak antara ikon dan teks
         Spacer(modifier = Modifier.width(8.dp))
 
+        // Teks Kontak
         Text(
             text = text,
             fontSize = 16.sp,
@@ -147,6 +170,7 @@ fun ContactRow(icon: androidx.compose.ui.graphics.vector.ImageVector, text: Stri
     }
 }
 
+// FUNGSI PREVIEW TAMPILAN KARTU
 @Preview(showBackground = true)
 @Composable
 fun CardPreview() {
