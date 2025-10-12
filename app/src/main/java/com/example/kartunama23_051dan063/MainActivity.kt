@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.sp
 import com.example.kartunama23_051dan063.R
 import com.example.kartunama23_051dan063.ui.theme.KartuNama23_051dan063Theme
 
+//program sudah di test 051
 // Variabel BgColor/Background Color agar dapat langsung diakses di luar MainActivity
 val BgColor = Color(0xFFD0E0D7)
 
